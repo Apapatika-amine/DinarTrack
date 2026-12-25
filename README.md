@@ -45,13 +45,26 @@ The original project did not compile. The following was repaired:
   C:\Users\AMINE\Android\jdk-17
   ```
 
-- Android SDK at `C:\Users\AMINE\AppData\Local\Android\Sdk` (already set in
+- Android SDK with **platform API 34** (`compileSdk = 34`, matching
+  `targetSdk = 34`) and build-tools 36.0.0, at
+  `C:\Users\AMINE\AppData\Local\Android\Sdk` (already set in
   `local.properties`).
 
-> This machine only has the API 37 SDK platform. Because AGP 8.2.2 predates it,
-> a standard `platforms\android-37` entry was created from the installed
-> `android-37.0` platform. `android.suppressUnsupportedCompileSdk=37` is set in
-> `gradle.properties`. This is fine for local testing.
+## Continuous integration & releases
+
+Every push and pull request builds the debug APK on GitHub Actions
+(`.github/workflows/android.yml`). The APK is available as a workflow artifact.
+
+Pushing a version tag (for example `v1.0.0`) additionally publishes a GitHub
+Release with the APK attached:
+
+```powershell
+git tag -a v1.0.1 -m "DinarTrack 1.0.1"
+git push origin v1.0.1
+```
+
+Download the latest APK from the
+[Releases page](https://github.com/Apapatika-amine/DinarTrack/releases).
 
 ## Run with Android Studio (recommended)
 
